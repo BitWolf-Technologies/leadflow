@@ -1,0 +1,39 @@
+services:
+  mongo:
+    image: mongo:8.0
+    command: [mongod, --replSet, leadflow, --bind_ip_all, --port, "27019"]
+    ports: ["127.0.0.1:27019:27019"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test:
+        [
+          CMD-SHELL,
+          'mongosh --port 27019 --quiet --eval ''try { rs.status().ok } catch { rs.initiate({_id: "leadflow", members: [{_id: 0, host: "localhost:27019"}] }).ok }''',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:7.4
+    command:
+      [
+        redis-server,
+        --port,
+        "6381",
+        --appendonly,
+        "yes",
+        --appendfsync,
+        always,
+        --maxmemory-policy,
+        noeviction,
+      ]
+    ports: ["127.0.0.1:6381:6381"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: [CMD, redis-cli, -p, "6381", ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  mongo-data:
+  redis-data:

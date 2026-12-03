@@ -1,0 +1,91 @@
+projects:
+  - name: leadflow
+    environments:
+      - name: production
+        services:
+          - type: keyvalue
+            name: leadflow-queue
+            region: singapore
+            plan: 256mb
+            maxmemoryPolicy: noeviction
+            ipAllowList: []
+          - type: web
+            name: leadflow-api
+            runtime: node
+            region: singapore
+            plan: free
+            buildCommand: npm ci --include=dev && npm run build -w @leadflow/api
+            startCommand: node apps/api/dist/apps/api/src/scripts/migrate.js && npm run start -w @leadflow/api
+            healthCheckPath: /api/health
+            autoDeployTrigger: checksPass
+            envVars:
+              - key: NODE_VERSION
+                value: "24"
+              - key: MONGOMS_DISABLE_POSTINSTALL
+                value: "1"
+              - key: NODE_ENV
+                value: production
+              - key: TRUST_PROXY
+                value: "true"
+              - key: MONGODB_URI
+                sync: false
+              - key: WEB_HOST
+                fromService:
+                  type: web
+                  name: leadflow-web
+                  envVarKey: RENDER_EXTERNAL_HOSTNAME
+              - key: DEMO_PASSWORD
+                value: LeadFlow-Demo-2026!
+              - key: REDIS_URL
+                fromService:
+                  type: keyvalue
+                  name: leadflow-queue
+                  property: connectionString
+          - type: worker
+            name: leadflow-worker
+            runtime: node
+            region: singapore
+            plan: 0.5c-512mb
+            numInstances: 1
+            buildCommand: npm ci --include=dev && npm run build -w @leadflow/api
+            startCommand: npm run worker -w @leadflow/api
+            autoDeployTrigger: checksPass
+            maxShutdownDelaySeconds: 120
+            envVars:
+              - key: NODE_VERSION
+                value: "24"
+              - key: MONGOMS_DISABLE_POSTINSTALL
+                value: "1"
+              - key: NODE_ENV
+                value: production
+              - key: MONGODB_URI
+                fromService:
+                  type: web
+                  name: leadflow-api
+                  envVarKey: MONGODB_URI
+              - key: REDIS_URL
+                fromService:
+                  type: keyvalue
+                  name: leadflow-queue
+                  property: connectionString
+          - type: web
+            name: leadflow-web
+            runtime: node
+            region: singapore
+            plan: free
+            buildCommand: npm ci --include=dev && npm run build -w @leadflow/web
+            startCommand: npm run start -w @leadflow/web -- --port $PORT
+            healthCheckPath: /
+            autoDeployTrigger: checksPass
+            envVars:
+              - key: NODE_VERSION
+                value: "24"
+              - key: MONGOMS_DISABLE_POSTINSTALL
+                value: "1"
+              - key: NODE_ENV
+                value: production
+              - key: API_HOST
+                fromService:
+                  type: web
+                  name: leadflow-api
+                  envVarKey: RENDER_EXTERNAL_HOSTNAME

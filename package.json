@@ -1,0 +1,42 @@
+{
+  "name": "leadflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "dev": "concurrently -n api,worker,web \"npm run dev -w @leadflow/api\" \"npm run worker:dev -w @leadflow/api\" \"npm run dev -w @leadflow/web\"",
+    "build": "npm run build -w @leadflow/api && npm run build -w @leadflow/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint apps packages tests scripts --max-warnings=0",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:migrate": "npm run db:migrate -w @leadflow/api",
+    "db:seed": "npm run db:seed -w @leadflow/api",
+    "validate:deployment": "node scripts/validate-deployment.mjs",
+    "db:recover": "npm run db:recover -w @leadflow/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.19.0",
+    "@types/supertest": "^6.0.3",
+    "ajv": "^8.17.1",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "mongodb-memory-server": "^10.3.0",
+    "prettier": "^3.10.1",
+    "supertest": "^7.1.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^4.0.15",
+    "yaml": "^2.8.1"
+  }
+}

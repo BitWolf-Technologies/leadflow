@@ -1,0 +1,51 @@
+name: Verify LeadFlow
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      redis:
+        image: redis:7.4
+        ports: ["6381:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27019/leadflow?replicaSet=leadflow
+      REDIS_URL: redis://127.0.0.1:6381
+      WEB_ORIGIN: http://localhost:3300
+      API_URL: http://127.0.0.1:4300
+      DEMO_PASSWORD: LeadFlow-Demo-2026!
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npm audit --omit=dev
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Start MongoDB replica set
+        run: |
+          mkdir -p .demo
+          node scripts/ci-infra.mjs > .demo/mongo.log 2>&1 &
+          for i in $(seq 1 60); do grep -q 'ready on' .demo/mongo.log && break; sleep 1; done
+          grep -q 'ready on' .demo/mongo.log
+      - run: npm run db:migrate
+      - run: npm test
+      - name: Start application
+        run: |
+          npm run start -w @leadflow/api > .demo/api.log 2>&1 &
+          npm run worker -w @leadflow/api > .demo/worker.log 2>&1 &
+          npm run start -w @leadflow/web > .demo/web.log 2>&1 &
+          node scripts/wait-ready.mjs
+      - run: npm run test:e2e
