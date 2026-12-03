@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-03T15:24:28.688Z",
+  "baseURL": "https://leadflow-web-ryum.onrender.com",
+  "checks": {
+    "https://leadflow-web-ryum.onrender.com health": {
+      "status": "ready",
+      "database": true,
+      "queue": true
+    },
+    "https://leadflow-api-ryum.onrender.com health": {
+      "status": "ready",
+      "database": true,
+      "queue": true
+    },
+    "Unauthenticated CRM denied": 401,
+    "Missing mutation header denied": 403,
+    "Invalid role rejected": 400,
+    "First private workspace": 201,
+    "secureSessionCookie": true,
+    "Second private workspace": 201,
+    "Cross-workspace record denied": 404,
+    "Malformed identifier rejected": 400,
+    "Invalid enquiry rejected": 400,
+    "Foreign origin denied": 403,
+    "Representative login": 200,
+    "Representative audit access denied": 403,
+    "Representative workflow mutation denied": 403,
+    "contentSecurityPolicy": true,
+    "palette": {
+      "primary": "#db2777",
+      "secondary": "#831843",
+      "accent": "#f9a8d4",
+      "bg": "#fdf2f8",
+      "text": "#500724"
+    },
+    "mobileOverflow": false,
+    "browserErrors": []
+  }
+}

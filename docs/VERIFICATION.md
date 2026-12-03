@@ -38,4 +38,4 @@ The UI inspection creates the private `.demo/visual-state.json` session used by 
 
 ## Scope limits
 
-Cloud provider deployment, provider backups/PITR, macOS/Linux Docker startup and GitHub-hosted CI require their respective environments. A local successful build or schema check does not establish that those external deployments have been performed.
+GitHub-hosted CI and Render/Atlas deployment have now been performed and verified; see LIVE_DEPLOYMENT.md. Provider backups/PITR, a cloud restore drill and macOS/Linux Docker startup remain outside the executed checks.

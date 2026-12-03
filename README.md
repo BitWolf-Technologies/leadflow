@@ -4,6 +4,15 @@ A complete CRM and business automation portfolio application for **BIT-WOLF**, w
 
 **Real automation, simulated external delivery:** Express and a dedicated BullMQ worker execute actual database operations. All generated acknowledgements and reminders remain in the internal inbox. No email, SMS, WhatsApp, payment or other external business service is contacted.
 
+## Live deployment
+
+- [Try LeadFlow](https://leadflow-web-ryum.onrender.com) — click **Try live demo**, no registration required.
+- [API health](https://leadflow-api-ryum.onrender.com/api/health)
+- [GitHub source](https://github.com/BitWolf-Technologies/leadflow)
+- [Live deployment and test evidence](docs/LIVE_DEPLOYMENT.md)
+
+Hosted on Render with an Atlas database, a dedicated worker and a persistent queue. Free web/API services may take time to wake after inactivity. All business data is fictional and external messages stay in the demo inbox.
+
 ## Run locally
 
 Requires Node.js **22 LTS or newer**, npm, and MongoDB with replica-set support plus Redis 6.2+ (7.4 recommended). No mobile application is required for this CRM; the responsive Next.js application is the browser demo.

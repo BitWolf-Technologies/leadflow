@@ -28,7 +28,7 @@
 
 ## Remaining
 
-- No application implementation work remains. Public deployment and GitHub publishing require the owner's chosen repository and hosting accounts.
+- No application implementation or initial deployment work remains. Ongoing hosting usage, backups and capacity monitoring remain operator responsibilities.
 
 ## Discovered issues
 
@@ -72,17 +72,24 @@
 - Email/phone normalization does not infer country codes. Conflicting email/phone identities require review.
 - Demo limits: 24 hours, 200 leads, 25 workflows, 50 CSV rows per import. Cleanup requires the worker.
 - API rate limiting is process-local; use the documented single API instance or add a shared limiter before scaling.
-- Cloud deployment, managed backups/PITR and GitHub-hosted CI require the owner's provider accounts and have not been executed here.
-- Git read checks used a command-scoped safe.directory setting because this managed workspace's metadata is sandbox-owned. Publish from a user-owned checkout or reconcile metadata ownership first; no global Git settings were changed.
+- Atlas uses the free cluster tier; managed backups/PITR are not enabled. Recovery procedures are documented, but a cloud restore drill has not been performed. Free Render web/API services have cold starts.
+- Managed workspace Git operations use command-scoped safe.directory because the metadata is sandbox-owned; publication succeeded without changing global Git settings.
 
 ## Deployment status
 
 - The latest colour-scheme preview runs at http://localhost:3311 with isolated local API/database/queue ports, because another app currently uses port3300. The standard demo launcher still defaults to port3300. Local data persists under .demo.
-- Local Git repository initialized. No remote repository, cloud resources or public deployment created.
+- Source pushed to https://github.com/BitWolf-Technologies/leadflow. Render web/API/worker are live with a persistent queue and restricted Atlas cluster. See docs/LIVE_DEPLOYMENT.md.
 
 ## Cloud release — 3 December 2026
 
 - GitHub public repository created: https://github.com/BitWolf-Technologies/leadflow.
 - Atlas LeadFlow project and free Singapore replica-set cluster created; least-privilege application user created.
 - Render Blueprint now includes Next.js web, API, dedicated worker and persistent queue in Singapore, with automatic service-host wiring.
-- Release lint, type checks and current Render schema validation passed. Production build, GitHub CI, provisioning and live verification are in progress.
+- Release lint, type checks, production builds and current Render schema validation passed. GitHub CI passed all checks, 20 domain/integration tests and 3 browser scenarios.
+- Render Blueprint approved by the user and successfully synchronized; web/API/worker deployments reached live.
+- All 3 Playwright scenarios passed against the public HTTPS application in 1 minute.
+- Live checks passed for DB/queue health, secure HTTP-only sessions, CSRF/origin protection, validation, role restrictions, cross-workspace isolation, CSP, exact pink palette and mobile overflow.
+- Queue configuration verified: Valkey 8.1.10, noeviction, journal_snapshot persistence, no public ingress.
+- Direct live reliability probe passed: 3 automatic attempts, successful manual retry on attempt 4, 5 saved checkpoints, exactly 1 acknowledgement and 1 follow-up; request replay and duplicate submission preserved exactly 1 lead.
+- Atlas migration 001 completed. Its allowlist contains only Render Singapore egress ranges.
+- Initial API boot occurred before its frontend-host reference was resolved; Blueprint synchronization resolved the reference and automatically deployed the healthy API. No source-code fix was required.

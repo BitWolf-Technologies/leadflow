@@ -47,6 +47,7 @@ POST /settings/webhook-key, /settings/reset; POST /webhooks/:workspace; GET /hea
 4. [x] Premium responsive UI and complete business flows.
 5. [x] Unit/integration/E2E, lint/types/production builds, security and persistence verification.
 6. [x] Deployment configuration, CI, operations, walkthrough and final limitations.
+7. [x] GitHub publication, approved Render web/API/worker/queue provisioning, Atlas deployment and public HTTPS browser/security verification. See docs/LIVE_DEPLOYMENT.md.
 
 ## Verification strategy
 

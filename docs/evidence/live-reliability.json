@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-03T15:30:30.654Z",
+  "baseURL": "https://leadflow-web-ryum.onrender.com",
+  "automaticAttemptsBeforeFailure": 3,
+  "attemptsAfterManualRetry": 4,
+  "completedSteps": 5,
+  "acknowledgementsAfterRetry": 1,
+  "followUpTasksAfterRetry": 1,
+  "idempotencyReplay": true,
+  "duplicateMerged": true,
+  "matchingLeads": 1
+}
